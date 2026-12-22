@@ -120,12 +120,12 @@ function resolveRoutes(routes: RouteConfig[], basePath: string, pathname: string
   return null;
 }
 
-export function Routes({ routes }: { routes: RouteConfig[] }) {
+export function Routes({ routes, fallback }: { routes: RouteConfig[]; fallback: ReactNode }) {
   const ctx = useContext(RouterContext);
   if (!ctx) throw new Error("Routes must be used within Router");
 
   const result = resolveRoutes(routes, "", ctx.path, ctx);
-  return <>{result}</>;
+  return <>{result ?? fallback}</>;
 }
 
 const OutletContext = createContext<ReactNode>(null);

@@ -2,6 +2,7 @@ import { AuthProvider } from "./components/AuthProvider";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AppLayout } from "./components/AppLayout";
 import { LandingPage } from "./pages/Landing";
+import { NotFoundPage } from "./pages/NotFound";
 import { SignInPage } from "./pages/SignIn";
 import { DashboardPage } from "./pages/Dashboard";
 import { NewDecisionPage } from "./pages/NewDecision";
@@ -41,7 +42,7 @@ export default function App() {
   return (
     <Router>
       <AuthProvider>
-        <Routes routes={routes} />
+        <Routes routes={routes} fallback={<NotFoundPage />} />
       </AuthProvider>
     </Router>
   );
