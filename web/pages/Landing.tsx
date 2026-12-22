@@ -158,7 +158,12 @@ export function LandingPage() {
       </main>
 
       <footer className="footer container">
-        <span className="footer-text">&copy; Agilist</span>
+        <span className="footer-text">
+          &copy; {new Date().getFullYear()}{" "}
+          <a href="https://www.agilist.co.uk/?utm_source=delphi&amp;utm_medium=referral&amp;utm_content=footer">Built by Agilist</a>
+          {" "}&middot;{" "}
+          <a href="https://www.agilist.co.uk/privacy">Privacy policy</a>
+        </span>
         <span className="footer-text">Delphi v1</span>
       </footer>
     </>
